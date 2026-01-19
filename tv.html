@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV – Navbat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Inter}
+.tv{padding:40px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.title{font-size:56px}
+.clock{font-size:36px}
+.item{
+  background:#111;
+  padding:20px;
+  border-radius:18px;
+  font-size:36px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="tv">
+  <div class="header">
+    <div class="title">Bowling navbati</div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+/* 🔴 ADMIN HTML BILAN AYNAN BIR XIL CONFIG */
+const firebaseConfig = {
+  apiKey: "PASTE_REAL_API_KEY",
+  authDomain: "PASTE_REAL_PROJECT.firebaseapp.com",
+  projectId: "PASTE_REAL_PROJECT_ID",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* REAL-TIME LIST */
+db.collection("queue")
+.orderBy("created")
+.onSnapshot(snap=>{
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  snap.forEach(doc=>{
+    const d = doc.data();
+    list.innerHTML += `
+      <div class="item">
+        ${d.name} — ${d.time}
+      </div>
+    `;
+  });
+});
+
+/* LIVE CLOCK */
+setInterval(()=>{
+  document.getElementById("clock").innerText =
+    new Date().toLocaleTimeString("uz-UZ");
+},1000);
+</script>
+</body>
+</html>
